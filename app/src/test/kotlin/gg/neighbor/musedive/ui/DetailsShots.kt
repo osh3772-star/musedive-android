@@ -59,11 +59,12 @@ class DetailsShots {
     }
 
     @Config(qualifiers = "+ja")
-    @Test fun englishFirstLaunchThenRespectSystemChoice() {
+    // MuseDive KR starts in Korean.
+    @Test fun koreanFirstLaunchThenRespectSystemChoice() {
         val app = RuntimeEnvironment.getApplication()
         val manager = app.getSystemService(LocaleManager::class.java)
         Language.wrap(app)
-        assertEquals("en", manager.applicationLocales.toLanguageTags())
+        assertEquals("ko", manager.applicationLocales.toLanguageTags())
         manager.applicationLocales = LocaleList.getEmptyLocaleList()
         Language.wrap(app)
         assertEquals("", manager.applicationLocales.toLanguageTags())
@@ -80,7 +81,7 @@ class DetailsShots {
     @Config(sdk = [32], qualifiers = "+ja")
     @Test fun oldAndroidUsesStoredLanguage() {
         val app = RuntimeEnvironment.getApplication()
-        assertEquals("Language", Language.wrap(app).getString(gg.neighbor.musedive.R.string.details_language))
+        assertEquals("언어", Language.wrap(app).getString(gg.neighbor.musedive.R.string.details_language))
         Language.choose(app, "ja")
         assertEquals("言語", Language.wrap(app).getString(gg.neighbor.musedive.R.string.details_language))
     }
