@@ -155,7 +155,7 @@
     <string name="setup_denied">안내가 안 뜨나요? 앱 정보에서 권한과 알림을 확인하세요.</string>
     <string name="setup_pair_action">페어링 방법 고르기</string>
     <string name="jev_title">안전 확인 (Jev)</string>
-    <string name="jev_body">뮤즈가 되돌릴 수 없는 것을 누르기 직전에 TypeSafe Jev가 '되돌리기 어려운가', '내가 시킨 일인가'를 판단합니다. 그렇다면 이 폰의 카드로 먼저 묻습니다. 키가 없어도 위험 단어(보내기·삭제·결제·로그인 등)는 계속 묻습니다. 버튼 이름, 앱, 화면 글자 일부가 TypeSafe로 가며 번호와 메일 주소는 가립니다.</string>
+    <string name="jev_body">뮤즈가 되돌릴 수 없는 것을 누르기 직전에 TypeSafe Jev가 “되돌리기 어려운가”, “내가 시킨 일인가”를 판단합니다. 그렇다면 이 폰의 카드로 먼저 묻습니다. 키가 없어도 위험 단어(보내기·삭제·결제·로그인 등)는 계속 묻습니다. 버튼 이름, 앱, 화면 글자 일부가 TypeSafe로 가며 번호와 메일 주소는 가립니다.</string>
     <string name="jev_key_hint">TypeSafe API 키</string>
     <string name="jev_save">키 저장</string>
     <string name="jev_forget">키 삭제</string>
