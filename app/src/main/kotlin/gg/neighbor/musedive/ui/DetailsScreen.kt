@@ -16,6 +16,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,12 +24,14 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import gg.neighbor.musedive.AppStatus
 import gg.neighbor.musedive.BuildConfig
@@ -37,6 +40,8 @@ import gg.neighbor.musedive.a11y.AppLauncher
 import gg.neighbor.musedive.cue.Notifications
 import gg.neighbor.musedive.link.MuseLinkService
 import gg.neighbor.musedive.museDive
+import gg.neighbor.musedive.safety.JevJudge
+import kotlinx.coroutines.launch
 import gg.neighbor.musedive.ui.theme.ActionRow
 import gg.neighbor.musedive.ui.theme.Key
 import gg.neighbor.musedive.ui.theme.Module
@@ -97,6 +102,7 @@ fun DetailsScreen(setup: SetupState, onBack: () -> Unit, onPair: () -> Unit, onS
                     }
                     Toggle(stringResource(R.string.home_pause), policy.paused, app.prefs::setPaused)
                 }
+                JevSection()
                 SectionHeading("03", stringResource(R.string.details_setup))
                 Module {
                     SetupLamp(R.string.setup_accessibility, setup.accessibility)
@@ -148,6 +154,47 @@ fun DetailsScreen(setup: SetupState, onBack: () -> Unit, onPair: () -> Unit, onS
                     Modifier.padding(vertical = Space.xl), style = MuseType.small)
             }
         }
+    }
+}
+
+/** MuseDive KR: the second opinion before presses, and its key. */
+@Composable
+private fun JevSection() {
+    val app = LocalContext.current.museDive
+    val scope = rememberCoroutineScope()
+    val saved by app.prefs.jevSaved.collectAsState()
+    val state by app.judge.state.collectAsState()
+    var key by remember { mutableStateOf("") }
+    SectionHeading("", stringResource(R.string.jev_title))
+    Module {
+        val status = when {
+            !saved -> R.string.jev_state_off
+            state == JevJudge.State.READY -> R.string.jev_state_ready
+            state == JevJudge.State.KEY_REJECTED -> R.string.jev_state_rejected
+            state == JevJudge.State.UNREACHABLE -> R.string.jev_state_unreachable
+            else -> R.string.jev_state_saved
+        }
+        Text(stringResource(status), style = MuseType.headline)
+        Text(stringResource(R.string.jev_body), style = MuseType.note)
+        OutlinedTextField(
+            value = key,
+            onValueChange = { key = it.trim() },
+            label = { Text(stringResource(R.string.jev_key_hint)) },
+            singleLine = true,
+            visualTransformation = PasswordVisualTransformation(),
+            modifier = Modifier.fillMaxWidth(),
+        )
+        Key(stringResource(R.string.jev_save), {
+            if (key.isNotEmpty()) {
+                app.prefs.setJevKey(key)
+                key = ""
+                scope.launch { app.judge.warmUp() }
+            }
+        })
+        if (saved) Key(stringResource(R.string.jev_forget), {
+            app.prefs.setJevKey(null)
+            app.judge.forget()
+        })
     }
 }
 

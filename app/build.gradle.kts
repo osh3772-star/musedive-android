@@ -3,22 +3,39 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+// MuseDive KR: CI passes GITHUB_RUN_NUMBER so every build installs over the previous one.
+val run = providers.environmentVariable("GITHUB_RUN_NUMBER").orNull?.toIntOrNull() ?: 0
+
 android {
+    // The code keeps upstream's namespace so upstream changes merge cleanly; only the installed app id differs.
     namespace = "gg.neighbor.musedive"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "gg.neighbor.musedive"
+        applicationId = "star.osh3772.musedive"
         // 26: notification channels, startForegroundService and continued gestures (DESIGN.md "SDK levels").
         minSdk = 26
         targetSdk = 36
-        versionCode = 101
-        versionName = "0.1.1"
+        versionCode = 1000 + run
+        versionName = "0.1.1-kr.$run"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    // A fixed key from GitHub Secrets, so updates install over old versions and keep the pairing.
+    val store = providers.environmentVariable("MUSEDIVE_STORE").orNull
+    if (store != null) {
+        signingConfigs.create("fixed") {
+            storeFile = file(store)
+            storeType = "pkcs12"
+            storePassword = providers.environmentVariable("MUSEDIVE_PASSWORD").get()
+            keyAlias = providers.environmentVariable("MUSEDIVE_ALIAS").orNull ?: "musephone"
+            keyPassword = storePassword
+        }
     }
 
     buildTypes {
         release {
+            signingConfig = if (store != null) signingConfigs.getByName("fixed") else signingConfigs.getByName("debug")
             isMinifyEnabled = true
             vcsInfo.include = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")

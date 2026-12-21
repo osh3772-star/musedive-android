@@ -6,6 +6,7 @@ package gg.neighbor.musedive
 import android.content.Context
 import java.util.UUID
 import gg.neighbor.musedive.core.command.OwnerPolicy
+import gg.neighbor.musedive.safety.KeyVault
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -34,7 +35,7 @@ class AppPrefs(context: Context) {
     }
 
     private val _policy = MutableStateFlow(
-        OwnerPolicy(prefs.getBoolean(PAUSED, false), prefs.getStringSet(BLOCKED, emptySet()).orEmpty().toSet()),
+        OwnerPolicy(prefs.getBoolean(PAUSED, false), prefs.getStringSet(BLOCKED, null)?.toSet() ?: KOREAN_FINANCE),
     )
     val policy: StateFlow<OwnerPolicy> = _policy.asStateFlow()
 
@@ -62,7 +63,31 @@ class AppPrefs(context: Context) {
         _agreed.value = agreed
     }
 
-    private companion object {
+    // MuseDive KR: the TypeSafe Jev key, sealed by the Keystore. Typed by the owner in Details; no command reads it.
+    @Volatile private var jev: String? = null
+    private val _jevSaved = MutableStateFlow(prefs.contains(JEV))
+    val jevSaved: StateFlow<Boolean> = _jevSaved.asStateFlow()
+
+    fun jevKey(): String? = jev ?: prefs.getString(JEV, null)?.let(KeyVault::open)?.also { jev = it }
+
+    fun setJevKey(key: String?) {
+        jev = key
+        prefs.edit().apply { if (key == null) remove(JEV) else putString(JEV, KeyVault.seal(key)) }.apply()
+        _jevSaved.value = key != null
+    }
+
+    companion object {
+        /**
+         * MuseDive KR: payment, banking and wallet apps that Muse never reads or touches until the owner unticks
+         * them in Details. Apps that are not installed cost nothing here.
+         */
+        val KOREAN_FINANCE = setOf(
+            "viva.republica.toss", "com.kakaopay.app", "com.kakaobank.channel", "com.kbankwith.smartbank",
+            "com.kbstar.kbbank", "com.shinhan.sbanking", "com.wooribank.smart.npib",
+            "com.hanabank.ebk.channel.android.hananbank", "nh.smart.banking", "com.ibk.android.ionebank",
+            "com.samsung.android.spay", "com.nhnent.payapp", "com.naverfin.payapp",
+        )
+        private const val JEV = "jev_key"
         const val PAUSED = "paused"
         const val BLOCKED = "blocked_packages"
         const val AGREED = "disclosure_agreed"

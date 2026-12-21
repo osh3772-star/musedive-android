@@ -23,20 +23,23 @@ class GadgetToolsTest {
             "phone.home", "phone.back", "phone.run", "device.health", "device.guide",
         )
 
+        /** MuseDive KR's one addition: an optional parameter the iPhone's instructions simply leave out. */
+        private val KR = mapOf("user_request" to "string")
+
         private val IPHONE_PARAMS: Map<String, Triple<Map<String, String>, Map<String, String>, Int>> = mapOf(
             "camera.capture" to Triple(emptyMap(), mapOf("quality" to "number"), 30000),
             "phone.screen" to Triple(emptyMap(), mapOf("include_image" to "boolean", "upload" to "boolean"), 30000),
             "phone.tap" to Triple(emptyMap(), mapOf("x" to "number", "y" to "number", "label" to "string", "index" to "integer",
-                "double" to "boolean", "long_press_ms" to "integer", "wait_s" to "number"), 45000),
+                "double" to "boolean", "long_press_ms" to "integer", "wait_s" to "number") + KR, 45000),
             "phone.type" to Triple(mapOf("text" to "string"), mapOf("x" to "number", "y" to "number", "label" to "string",
-                "index" to "number", "enter" to "boolean", "clear" to "boolean", "refocus" to "boolean", "method" to "string"), 60000),
-            "phone.key" to Triple(mapOf("key" to "string"), emptyMap(), 15000),
+                "index" to "number", "enter" to "boolean", "clear" to "boolean", "refocus" to "boolean", "method" to "string") + KR, 60000),
+            "phone.key" to Triple(mapOf("key" to "string"), KR, 15000),
             "phone.swipe" to Triple(emptyMap(), mapOf("direction" to "string", "from_x" to "number", "from_y" to "number",
                 "to_x" to "number", "to_y" to "number", "speed" to "integer"), 30000),
             "phone.open" to Triple(mapOf("name" to "string"), emptyMap(), 45000),
             "phone.home" to Triple(emptyMap(), emptyMap(), 30000),
             "phone.back" to Triple(emptyMap(), emptyMap(), 20000),
-            "phone.run" to Triple(mapOf("plan" to "string"), emptyMap(), 120000),
+            "phone.run" to Triple(mapOf("plan" to "string"), KR, 120000),
             "device.health" to Triple(emptyMap(), emptyMap(), 15000),
             "device.guide" to Triple(emptyMap(), emptyMap(), 15000),
         )

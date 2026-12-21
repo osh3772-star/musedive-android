@@ -8,3 +8,7 @@ This product includes software translated from the Muse Gadget SDK
 Copyright (c) Meta Platforms, Inc. and affiliates,
 licensed under the Apache License, Version 2.0.
 The translation follows MuseDive for iPhone's Swift port of the same SDK.
+
+MuseDive KR (this fork) adds a safety gate, Korean strings and default blocks.
+Copyright 2026 osh3772-star, licensed under the Apache License, Version 2.0.
+Parts are ported from muse-phone (github.com/osh3772-star/joyride, MIT).

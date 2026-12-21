@@ -5,6 +5,6 @@ package gg.neighbor.musedive.core
 
 /** How this phone introduces itself to Muse in `link.register`. */
 object GadgetIdentity {
-    const val DISPLAY_NAME = "MuseDive Android"
+    const val DISPLAY_NAME = "MuseDive KR"
     const val MODEL_ID = "musedive-android"
 }

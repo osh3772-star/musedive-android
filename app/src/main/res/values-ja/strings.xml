@@ -156,4 +156,20 @@
     <string name="setup_pair_action">ペアリング方法を選ぶ</string>
     <string name="payment_stop_title">PayPayのためMuseDiveを停止しました</string>
     <string name="payment_stop_body">決済後にここをタップし、ユーザー補助でMuseDiveをオンにしてください。</string>
+    <string name="jev_title">安全確認 (Jev)</string>
+    <string name="jev_body">Muse が取り消せない操作をする直前に、TypeSafe Jev が取り消せないか、頼んだことかを判断し、必要ならこの端末のカードで先に確認します。キーがなくても危険な語（送信・削除・支払いなど）は確認します。ボタン名、アプリ、画面の文字の一部が TypeSafe に送られます（番号とメールアドレスは伏せます）。</string>
+    <string name="jev_key_hint">TypeSafe API キー</string>
+    <string name="jev_save">キーを保存</string>
+    <string name="jev_forget">キーを削除</string>
+    <string name="jev_state_off">キーなし — 危険な語だけで確認</string>
+    <string name="jev_state_saved">キー保存済み</string>
+    <string name="jev_state_ready">使用中 ✓</string>
+    <string name="jev_state_rejected">TypeSafe がキーを拒否しました</string>
+    <string name="jev_state_unreachable">TypeSafe に届きません — 今は危険な語で確認</string>
+    <string name="confirm_title">%1$s · %2$s</string>
+    <string name="confirm_irreversible">Muse が取り消せない操作をしようとしています。</string>
+    <string name="confirm_irreversible_off_task">Muse が取り消せない操作をしようとしています。頼んだこととも違うようです。</string>
+    <string name="confirm_off_task">頼んだことと違う操作のようです。</string>
+    <string name="confirm_cancel">キャンセル</string>
+    <string name="confirm_run">実行</string>
 </resources>

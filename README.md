@@ -1,3 +1,17 @@
+# MuseDive KR (fork)
+
+[MuseDive for Android](https://github.com/notef-neighbor/musedive-android)의 포크입니다. 뮤즈가 가젯 연결로 폰을 조종하는 원본 구조는 그대로 두고, 다음을 더했습니다.
+
+- **안전 게이트**: 되돌릴 수 없을 수 있는 탭과 엔터는 폰의 확인 카드에서 사용자가 직접 눌러야 실행됩니다. 한국어 위험 단어 규칙이 하한이고, TypeSafe Jev(키를 넣은 경우)가 "되돌리기 어려운가", "시킨 일인가"를 판단해 확인을 추가합니다. `phone.tap`, `phone.type`, `phone.key`, `phone.run`의 모든 단계가 같은 게이트를 지납니다.
+- **비밀 입력 거부**: 비밀번호 칸과 이름이 인증번호·카드번호인 칸에는 입력하지 않습니다.
+- **금융 앱 기본 차단**: 토스, 카카오페이, 카카오뱅크, 주요 은행, 삼성 월렛 등은 처음부터 차단돼 있습니다(자세히에서 해제 가능).
+- **한국어 화면**과 `user_request` 도구 인자(사용자 말을 Jev에 전달).
+- 원본과 함께 설치되도록 앱 ID가 `star.osh3772.musedive`입니다. 페어링은 원본과 따로 해야 합니다.
+
+빌드는 `.github/workflows/build.yml`(GitHub Actions)이 하고, 시험판 릴리스로 올립니다.
+
+---
+
 # MuseDive for Android
 
 [日本語](README.ja.md)

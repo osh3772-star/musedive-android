@@ -39,6 +39,8 @@ class PhoneDispatcher(
     upload: suspend (ByteArray) -> String? = { null },
     private val listener: CommandListener = CommandListener.None,
     val trace: CommandTrace = CommandTrace(),
+    /** Called with each command's raw params before it runs (the fork's gate reads `user_request` here). */
+    private val beforeCommand: (command: String, params: JsonObject) -> Unit = { _, _ -> },
 ) {
     private val gate = CommandGate()
     private val results = ActionResults(phone, clock, owner)
@@ -58,7 +60,10 @@ class PhoneDispatcher(
             return done(command, arrived, fail("another phone action is still running (queue timeout)"))
         }
         val result = try {
+            beforeCommand(command, params)
             notAllowed(command) ?: stoppable { perform(command, Params(params), arrived) }
+        } catch (e: GateRefused) {
+            fail(e.message ?: "stopped by the safety check")
         } finally {
             gate.leave()
         }

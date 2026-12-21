@@ -1,0 +1,66 @@
+# MuseDive KR: test, build a signed APK and publish it as a release on every push to main.
+name: build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Android SDK pieces
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          # The avatar renderer is built with this NDK; without it the app builds without the avatar.
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;27.2.12479018" > /dev/null || true
+      - name: Signing key
+        env:
+          STORE_B64: ${{ secrets.MUSEDIVE_STORE_B64 }}
+        run: |
+          if [ -n "$STORE_B64" ]; then
+            echo "$STORE_B64" | base64 -d > "$RUNNER_TEMP/musedive.p12"
+            echo "MUSEDIVE_STORE=$RUNNER_TEMP/musedive.p12" >> "$GITHUB_ENV"
+          else
+            echo "::warning::MUSEDIVE_STORE_B64 secret missing; signing with a throwaway debug key"
+          fi
+      - name: Tests and release APK
+        env:
+          MUSEDIVE_PASSWORD: ${{ secrets.MUSEDIVE_PASSWORD }}
+        run: ./gradlew --no-daemon :core:test :app:testDebugUnitTest :app:assembleRelease
+      - name: Name and hash
+        id: out
+        run: |
+          v="0.1.1-kr.${GITHUB_RUN_NUMBER}"
+          cp app/build/outputs/apk/release/app-release.apk "MuseDive-KR-$v.apk"
+          sha256sum "MuseDive-KR-$v.apk" > "MuseDive-KR-$v.apk.sha256"
+          cat "MuseDive-KR-$v.apk.sha256"
+          unzip -l "MuseDive-KR-$v.apk" | grep -c libmusepixel || echo "avatar renderer not included"
+          echo "v=$v" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports
+          path: |
+            core/build/reports/tests
+            app/build/reports/tests
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="${{ steps.out.outputs.v }}"
+          gh release create "kr-v$v" MuseDive-KR-$v.apk MuseDive-KR-$v.apk.sha256 \
+            --target "$GITHUB_SHA" --title "MuseDive KR $v" --prerelease \
+            --notes "commit $GITHUB_SHA"$'\n'"sha256 $(cut -d' ' -f1 MuseDive-KR-$v.apk.sha256)"

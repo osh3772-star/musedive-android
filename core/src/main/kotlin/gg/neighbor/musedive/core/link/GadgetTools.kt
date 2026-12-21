@@ -41,6 +41,7 @@ object GadgetTools {
                 param("double", "boolean", "Double-tap instead of single tap (default false).")
                 param("long_press_ms", "integer", "Long-press duration in ms (100..2000).")
                 param("wait_s", "number", "Fixed delay in seconds (0.1-5); omit to wait until the screen settles (recommended).")
+                param("user_request", "string", "The owner's own words for this task, as they said them. The phone's safety check compares the action with them.")
             })
         tool("phone.type",
             "Type in the focused field, or give x,y or label with optional index to tap the field first. Use enter=true to type and " +
@@ -60,9 +61,13 @@ object GadgetTools {
                 param("method", "string",
                     "auto (default) tries set_text, then paste, then ime until the text is verified. Explicit options are set_text, " +
                         "paste and ime (Android 13 or later). iPhone names map: keyboard_ext to set_text, clipboard_hop to paste, hid and romaji to ime.")
+                param("user_request", "string", "The owner's own words for this task, as they said them. The phone's safety check compares the action with them.")
             })
         tool("phone.key", "Press a key or shortcut (e.g. enter, backspace, back, home, recents, notifications, ctrl+a, ctrl+v).$RESULT", 15000,
-            required = { param("key", "string", "Key name or modifier combo joined by +.") })
+            required = { param("key", "string", "Key name or modifier combo joined by +.") },
+            optional = {
+                param("user_request", "string", "The owner's own words for this task, as they said them. The phone's safety check compares the action with them.")
+            })
         tool("phone.swipe", "Swipe by direction or from (from_x, from_y) to (to_x, to_y) in dp.$RESULT", 30000,
             optional = {
                 param("direction", "string", "Scroll/swipe direction: down, up, left, right.")
@@ -84,7 +89,10 @@ object GadgetTools {
             "Start with ADVPILOT 1, then up to 16 steps, then END. Separate by newlines or semicolons. HOME, OPEN name, TAP exact " +
                 "text label only, SEE label, BACK, SCROLL UP or DOWN, WAIT 0.2-5, TYPE text, ENTER. Use | for alternate names or " +
                 "labels. Verify the last action with SEE. Returns final screen texts and settled.", 120000,
-            required = { param("plan", "string", "ADVPILOT 1 plan text.") })
+            required = { param("plan", "string", "ADVPILOT 1 plan text.") },
+            optional = {
+                param("user_request", "string", "The owner's own words for this task, as they said them. The phone's safety check compares the action with them.")
+            })
         tool("device.health",
             "Report Android MuseDive status: the accessibility service, screenshots, input method access, the Muse link and the screen size in dp.", 15000)
         tool("device.guide", "Return the Markdown guide explaining how to see and operate any app on this Android phone.", 15000)

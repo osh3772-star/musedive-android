@@ -9,6 +9,6 @@ import kotlin.test.assertEquals
 class GadgetIdentityTest {
     @Test
     fun museListsThePhoneUnderTheAndroidName() {
-        assertEquals("MuseDive Android", GadgetIdentity.DISPLAY_NAME)
+        assertEquals("MuseDive KR", GadgetIdentity.DISPLAY_NAME)
     }
 }

@@ -1,0 +1,11 @@
+<resources>
+    <string name="home_phase_ready">말할 준비 됨</string>
+    <string name="home_phase_setup">뮤즈 다이브 설정하기</string>
+    <string name="home_phase_off">연결이 꺼져 있음</string>
+    <string name="home_phase_paused">접근 일시정지</string>
+    <string name="home_phase_working">뮤즈가 작업 중</string>
+    <string name="home_send">보내기</string>
+    <string name="home_start">준비하고 기다리기</string>
+    <string name="avatar_show">아바타 보이기</string>
+    <string name="avatar_hide">아바타 치우기</string>
+</resources>

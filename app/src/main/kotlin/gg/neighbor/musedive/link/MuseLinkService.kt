@@ -19,7 +19,9 @@ import gg.neighbor.musedive.AppStatus
 import gg.neighbor.musedive.BuildConfig
 import gg.neighbor.musedive.a11y.AccessibilityPhone
 import gg.neighbor.musedive.a11y.AndroidClock
+import gg.neighbor.musedive.core.command.GatedPhone
 import gg.neighbor.musedive.core.command.OwnerPolicy
+import gg.neighbor.musedive.core.command.Params
 import gg.neighbor.musedive.core.command.PhoneDispatcher
 import gg.neighbor.musedive.core.link.DefaultNetwork
 import gg.neighbor.musedive.core.link.GadgetConnection
@@ -28,6 +30,7 @@ import gg.neighbor.musedive.core.link.LinkState
 import gg.neighbor.musedive.cue.Notifications
 import gg.neighbor.musedive.cue.WorkNotifier
 import gg.neighbor.musedive.museDive
+import gg.neighbor.musedive.safety.ConfirmCard
 import gg.neighbor.musedive.talk.TalkController
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -70,14 +73,19 @@ class MuseLinkService : Service() {
     override fun onCreate() {
         super.onCreate()
         work = WorkNotifier(this)
+        // MuseDive KR: every press that may not be undone passes the word rule, Jev and the owner's card.
+        val gated = GatedPhone(AccessibilityPhone(this), app.judge, ConfirmCard::ask,
+            app.judge.threshold("irreversible"), app.judge.threshold("requested"))
+        scope.launch { app.judge.warmUp() }
         dispatcher = PhoneDispatcher(
-            phone = AccessibilityPhone(this),
+            phone = gated,
             clock = AndroidClock,
             owner = ::ownerPolicy,
             museConnected = { connection?.session?.isRegistered == true },
             upload = ::upload,
             listener = work,
             trace = app.status.trace,
+            beforeCommand = { _, params -> gated.request = Params(params).string("user_request") },
         )
         talk = TalkController(this, scope, { connection?.session }, { connection?.record?.nodeId }, work::replied)
         getSystemService(ConnectivityManager::class.java).registerDefaultNetworkCallback(network)

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">MuseDive</string>
-    <string name="a11y_label">MuseDive</string>
+    <string name="app_name">MuseDive KR</string>
+    <string name="a11y_label">MuseDive KR</string>
     <string name="a11y_summary">Lets your Muse use this phone when you ask</string>
     <string name="a11y_description">MuseDive lets your own Muse read the text on your screen and tap, swipe, type and open apps when you ask it to. Screen content is sent over the internet to your Muse, which runs on Meta\'s servers, only for the command that needs it. The latest screenshot stays in your Muse\'s files (gadget-data/android-screen.jpg) until the next one replaces it; MuseDive itself stores nothing. Password fields are never read. MuseDive is not an assistive tool for disabilities.</string>
     <string name="tile_label">MUSE</string>
@@ -154,6 +154,22 @@
     <string name="setup_restricted_title">Switch greyed out?</string>
     <string name="setup_denied">No prompt? Open App info to review permissions and notifications.</string>
     <string name="setup_pair_action">Choose how to pair</string>
+    <string name="jev_title">Safety check (Jev)</string>
+    <string name="jev_body">Before Muse presses something that may not be undone, TypeSafe Jev judges whether it is irreversible and whether you asked for it. If so, a card on this phone asks you first. Without a key, a word list (send, delete, pay, sign in…) still asks. The button name, the app and visible labels go to TypeSafe, with numbers and mail addresses masked.</string>
+    <string name="jev_key_hint">TypeSafe API key</string>
+    <string name="jev_save">Save key</string>
+    <string name="jev_forget">Delete key</string>
+    <string name="jev_state_off">No key — word list only</string>
+    <string name="jev_state_saved">Key saved</string>
+    <string name="jev_state_ready">On ✓</string>
+    <string name="jev_state_rejected">TypeSafe rejected the key</string>
+    <string name="jev_state_unreachable">TypeSafe not reachable — word list for now</string>
+    <string name="confirm_title">%1$s · %2$s</string>
+    <string name="confirm_irreversible">Muse wants to do something that may not be undone.</string>
+    <string name="confirm_irreversible_off_task">Muse wants to do something that may not be undone, and it does not look like what you asked for.</string>
+    <string name="confirm_off_task">This does not look like what you asked Muse to do.</string>
+    <string name="confirm_cancel">Cancel</string>
+    <string name="confirm_run">Do it</string>
     <string name="payment_stop_title">MuseDive stopped for PayPay</string>
     <string name="payment_stop_body">After payment, tap here and turn MuseDive back on in Accessibility.</string>
 </resources>
